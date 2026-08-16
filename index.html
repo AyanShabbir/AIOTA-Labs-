@@ -47,26 +47,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap');
 @keyframes v6-rise { from { opacity:0; transform:translateY(0.5em) } to { opacity:1; transform:translateY(0) } }
 @keyframes v6-march { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+
+:root {
+  --page-minw: 1100px;
+  --section-pad-x: 32px;
+  --nav-pad: 14px 32px;
+  --nav-gap: 28px;
+  --hero-h1: 112px;
+  --spine-h2: 76px;
+  --about-h2: 88px;
+  --about-cols: repeat(4,1fr);
+  --build-cols: repeat(4,1fr);
+  --work-cols: repeat(3,1fr);
+  --how-step: 64px;
+  --contact-cols: 1fr 380px;
+  --contact-h2: 84px;
+  --contact-pad-y: 88px;
+}
+@media (max-width: 900px) {
+  :root {
+    --page-minw: 0;
+    --section-pad-x: 20px;
+    --nav-pad: 12px 16px;
+    --nav-gap: 14px;
+    --hero-h1: 54px;
+    --spine-h2: 38px;
+    --about-h2: 40px;
+    --about-cols: repeat(2,1fr);
+    --build-cols: repeat(2,1fr);
+    --work-cols: 1fr;
+    --how-step: 32px;
+    --contact-cols: 1fr;
+    --contact-h2: 42px;
+    --contact-pad-y: 56px;
+  }
+}
+@media (max-width: 560px) {
+  :root {
+    --about-cols: 1fr;
+    --build-cols: 1fr;
+    --hero-h1: 40px;
+    --spine-h2: 30px;
+    --about-h2: 32px;
+    --how-step: 24px;
+  }
+}
+
+[data-nav-toggle] { display:none; }
+@media (max-width: 900px) {
+  [data-nav-toggle] {
+    display:flex !important; align-items:center; justify-content:center;
+    background:none; border:none; color:inherit; font-size:22px; line-height:1;
+    cursor:pointer; padding:4px 6px; margin-left:12px;
+  }
+  [data-nav-links] {
+    position:absolute !important; top:100%; left:0; right:0;
+    flex-direction:column !important; align-items:stretch !important; gap:0 !important;
+    background:inherit; max-height:0; overflow:hidden;
+    transition:max-height 260ms ease;
+  }
+  [data-nav-links].nav-open { max-height:420px; }
+  [data-nav-links] a:not(.btn) { padding:16px 20px !important; border-top:1px solid rgba(128,128,128,0.25); width:100%; box-sizing:border-box; }
+  [data-nav-links] a.btn { margin:14px 20px; align-self:flex-start; }
+}
 </style>
 </helmet>
 
-<div style="position:relative; background:#0d0f12; color:#f2efe6; font-family:var(--font-body); min-width:1100px">
+<div style="position:relative; background:#0d0f12; color:#f2efe6; font-family:var(--font-body); min-width:var(--page-minw)">
 
   <canvas data-stage="1" style="position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; pointer-events:none"></canvas>
 
-  <nav data-nav="1" style="position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:28px; padding:14px 32px; background:rgba(13,15,18,0.9); border-bottom:2px solid #262a30; transition:background 320ms ease, color 320ms ease, border-color 320ms ease">
-    <a href="#top" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:20px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.4em" height="0.98em" viewBox="0 0 28 76" style="vertical-align:0.02em; margin:0 0.02em"><circle cx="14" cy="20" r="8.6" fill="none" stroke="#d7f75b" stroke-width="4.6"/><path d="M 20.2 24 C 19.3 32, 15 49, 14.5 73" fill="none" stroke="#d7f75b" stroke-width="4.6" stroke-linecap="round"/></svg>OTA</a>
-    <a href="#work" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Work</a>
-    <a href="#about" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">About</a>
-    <a href="#build" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Build</a>
-    <a href="#how" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">How</a>
-    <a href="#contact" class="btn" style="background:#d7f75b; color:#0d0f12; padding:9px 16px; white-space:nowrap">Start a project</a>
+  <nav data-nav="1" style="position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:var(--nav-gap); padding:var(--nav-pad); background:rgba(13,15,18,0.9); border-bottom:2px solid #262a30; transition:background 320ms ease, color 320ms ease, border-color 320ms ease">
+    <a href="#top" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" stroke="#d7f75b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</a>
+    <div data-nav-links style="display:flex; align-items:center; gap:var(--nav-gap)">
+      <a href="#work" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Work</a>
+      <a href="#about" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">About</a>
+      <a href="#build" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Build</a>
+      <a href="#how" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">How</a>
+      <a href="#contact" class="btn" style="background:#d7f75b; color:#0d0f12; padding:9px 16px; white-space:nowrap">Start a project</a>
+    </div>
+    <button data-nav-toggle aria-label="Toggle menu">&#9776;</button>
   </nav>
 
-  <section id="top" data-scene="grid" data-nav-bg="rgba(13,15,18,0.86)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:92vh; display:flex; align-items:flex-end; padding:0 32px 56px; background:linear-gradient(to right, rgba(13,15,18,0.94) 0%, rgba(13,15,18,0.5) 48%, rgba(13,15,18,0) 78%)">
+  <section id="top" data-scene="grid" data-nav-bg="rgba(13,15,18,0.86)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:92vh; display:flex; align-items:flex-end; padding:0 var(--section-pad-x) 56px; background:linear-gradient(to right, rgba(13,15,18,0.94) 0%, rgba(13,15,18,0.5) 48%, rgba(13,15,18,0) 78%)">
     <div>
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:24px">Aiota Labs / build shop</div>
-      <h1 style="font-size:112px; line-height:0.9; letter-spacing:-0.04em; margin:0; text-transform:uppercase">
+      <h1 style="font-size:var(--hero-h1); line-height:0.9; letter-spacing:-0.04em; margin:0; text-transform:uppercase">
         <span data-line="1" style="display:block">We build</span>
         <span data-line="2" style="display:block">the thing.</span>
         <span data-line="3" style="display:block; color:#d7f75b">Not the deck.</span>
@@ -91,11 +157,11 @@
   </div>
 
   <section id="work" data-nav-bg="#f2efe6" data-nav-fg="#0d0f12" style="position:relative; z-index:1; background:#f2efe6; color:#0d0f12">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px 32px 20px">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px var(--section-pad-x) 20px">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Selected work</div>
       <div style="font-size:12px; color:#565e6b">Five recent builds</div>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid #0d0f12; border-left:2px solid #0d0f12">
+    <div style="display:grid; grid-template-columns:var(--work-cols); border-top:2px solid #0d0f12; border-left:2px solid #0d0f12">
       <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
         <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
           <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">01</span>
@@ -155,11 +221,11 @@
   </section>
 
   <section id="testimonials" data-nav-bg="#f2efe6" data-nav-fg="#0d0f12" style="position:relative; z-index:1; background:#f2efe6; color:#0d0f12; border-top:1px solid #c9c6bd">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px 32px 20px">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px var(--section-pad-x) 20px">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">What clients say</div>
       <div style="font-size:12px; color:#565e6b">Video, coming soon</div>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
+    <div style="display:grid; grid-template-columns:var(--work-cols); border-top:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
       <div style="padding:32px; border-right:1px solid #c9c6bd">
         <!-- Placeholder: swap the play-button block for a <video>/embed per testimonial when footage is ready -->
         <div style="position:relative; aspect-ratio:16/9; background:#0d0f12; display:flex; align-items:center; justify-content:center">
@@ -194,17 +260,17 @@
     </div>
   </section>
 
-  <section data-scene="spine" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; height:96vh; display:flex; align-items:center; padding:0 32px; background:transparent">
+  <section data-scene="spine" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:64vh; display:flex; align-items:center; padding:56px var(--section-pad-x); background:transparent">
     <div style="max-width:19ch">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:20px">One team</div>
-      <h2 style="font-size:76px; line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Design and engineering, same room.</h2>
+      <h2 style="font-size:var(--spine-h2); line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Design and engineering, same room.</h2>
     </div>
   </section>
 
-  <section id="about" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:94vh; display:flex; flex-direction:column; justify-content:center; padding:64px 32px; background:transparent">
+  <section id="about" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:94vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
     <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:24px; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Who we are</div>
-    <h2 style="font-size:88px; line-height:0.92; letter-spacing:-0.04em; margin:0 0 40px; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); max-width:13ch">Not an agency.</h2>
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(242,239,230,0.28); max-width:1240px">
+    <h2 style="font-size:var(--about-h2); line-height:0.92; letter-spacing:-0.04em; margin:0 0 40px; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); max-width:13ch">Not an agency.</h2>
+    <div style="display:grid; grid-template-columns:var(--about-cols); border-top:1px solid rgba(242,239,230,0.28); max-width:1240px">
       <div data-reveal="1" style="padding:32px 26px; border-right:1px solid rgba(242,239,230,0.28)">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:16px">01</div>
         <h3 style="margin:0 0 10px; font-size:21px; text-transform:uppercase; letter-spacing:-0.01em; text-shadow:0 2px 16px rgba(13,15,18,0.8)">Outcomes, not hours</h3>
@@ -233,7 +299,7 @@
   </section>
 
   <section id="build" data-nav-bg="#2233e8" data-nav-fg="#f2efe6" style="position:relative; z-index:1; background:#2233e8; color:#f2efe6; border-top:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-    <div style="display:grid; grid-template-columns:repeat(4,1fr)">
+    <div style="display:grid; grid-template-columns:var(--build-cols)">
       <div data-reveal="1" style="padding:44px 26px; border-right:1px solid rgba(242,239,230,0.28)">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:18px">01</div>
         <h3 style="margin:0 0 10px; font-size:26px; text-transform:uppercase; letter-spacing:-0.02em">Software</h3>
@@ -257,9 +323,9 @@
     </div>
   </section>
 
-  <section id="how" data-scene="shell" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:64px 32px; background:transparent">
+  <section id="how" data-scene="shell" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
     <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:32px">How it goes</div>
-    <div style="display:flex; flex-direction:column; gap:20px; font-family:var(--font-heading); font-weight:800; font-size:64px; line-height:1; letter-spacing:-0.04em; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); perspective:900px">
+    <div style="display:flex; flex-direction:column; gap:20px; font-family:var(--font-heading); font-weight:800; font-size:var(--how-step); line-height:1; letter-spacing:-0.04em; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); perspective:900px">
       <div data-depth-step="1" style="transform-origin:50% 100%">
         <div style="display:flex; align-items:baseline; gap:20px"><span style="font-size:16px; color:#d7f75b; width:2ch">01</span><span>One call</span></div>
         <div style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:none; color:#b3b9c0; margin-left:calc(2ch + 20px)">An hour, no slides.</div>
@@ -279,9 +345,9 @@
     </div>
   </section>
 
-  <section id="contact" data-nav-bg="#ff5c35" data-nav-fg="#0d0f12" style="position:relative; z-index:1; display:grid; grid-template-columns:1fr 380px; border-top:2px solid #0d0f12">
-    <div style="background:#ff5c35; color:#0d0f12; padding:88px 32px; display:flex; flex-direction:column; justify-content:space-between; gap:40px">
-      <h2 style="font-size:84px; line-height:0.9; letter-spacing:-0.04em; margin:0; text-transform:uppercase; max-width:15ch">Tell us the messy version.</h2>
+  <section id="contact" data-nav-bg="#ff5c35" data-nav-fg="#0d0f12" style="position:relative; z-index:1; display:grid; grid-template-columns:var(--contact-cols); border-top:2px solid #0d0f12">
+    <div style="background:#ff5c35; color:#0d0f12; padding:var(--contact-pad-y) var(--section-pad-x); display:flex; flex-direction:column; justify-content:space-between; gap:40px">
+      <h2 style="font-size:var(--contact-h2); line-height:0.9; letter-spacing:-0.04em; margin:0; text-transform:uppercase; max-width:15ch">Tell us the messy version.</h2>
       <div>
         <div style="font-size:15px; margin-bottom:24px">Two paragraphs and a deadline is enough.</div>
         <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap">
@@ -290,7 +356,7 @@
         </div>
       </div>
     </div>
-    <div style="padding:88px 32px; display:flex; flex-direction:column; gap:24px; border-left:2px solid #0d0f12; background:#0d0f12">
+    <div style="padding:var(--contact-pad-y) var(--section-pad-x); display:flex; flex-direction:column; gap:24px; border-left:2px solid #0d0f12; background:#0d0f12">
       <div>
         <div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#7c848e; margin-bottom:6px">Write</div>
         <div style="font-family:var(--font-heading); font-weight:800; font-size:22px">hello@aiotalabs.com</div>
@@ -309,8 +375,8 @@
   </section>
 
   <footer style="position:relative; z-index:1; background:#0d0f12; border-top:2px solid #262a30">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:28px; padding:32px 32px 28px">
-      <span style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:18px; letter-spacing:-0.01em; color:#f2efe6; margin-right:auto">A<svg width="0.4em" height="0.98em" viewBox="0 0 28 76" style="vertical-align:0.02em; margin:0 0.02em"><circle cx="14" cy="20" r="8.6" fill="none" stroke="#d7f75b" stroke-width="4.6"/><path d="M 20.2 24 C 19.3 32, 15 49, 14.5 73" fill="none" stroke="#d7f75b" stroke-width="4.6" stroke-linecap="round"/></svg>OTA</span>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--nav-gap); padding:32px var(--section-pad-x) 28px">
+      <span style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:24px; letter-spacing:-0.01em; color:#f2efe6; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" stroke="#d7f75b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</span>
       <a href="#work" style="font-size:13px; color:#b3b9c0; text-decoration:none" style-hover="color:#f2efe6">Work</a>
       <a href="#about" style="font-size:13px; color:#b3b9c0; text-decoration:none" style-hover="color:#f2efe6">About</a>
       <a href="#build" style="font-size:13px; color:#b3b9c0; text-decoration:none" style-hover="color:#f2efe6">Build</a>
@@ -319,11 +385,11 @@
       <a href="careers.html" style="font-size:13px; color:#b3b9c0; text-decoration:none" style-hover="color:#f2efe6">Careers</a>
       <span style="font-size:13px; color:#b3b9c0">hello@aiotalabs.com</span>
     </div>
-    <div style="border-top:1px solid #262a30; padding:16px 32px; font-size:12px; color:#7c848e">
+    <div style="border-top:1px solid #262a30; padding:16px var(--section-pad-x); font-size:12px; color:#7c848e">
       &#169; 2026 Aiota Labs. All rights reserved.
     </div>
     <!-- Placeholder phrasing pending confirmation of the actual pronunciation contrast -->
-    <div style="border-top:1px solid #262a30; padding:36px 32px; text-align:center">
+    <div style="border-top:1px solid #262a30; padding:36px var(--section-pad-x); text-align:center">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:clamp(28px,5.4vw,58px); line-height:1.15; letter-spacing:-0.03em; text-transform:uppercase">
         &#8220;It&#8217;s <span style="font-style:italic; font-weight:600; text-transform:none; letter-spacing:-0.01em; color:#d7f75b">eye-OH-tuh</span>. Not <span style="font-style:italic; font-weight:600; text-transform:none; letter-spacing:-0.01em">ay-OH-tuh</span>.&#8221;
       </div>
@@ -342,6 +408,7 @@ class Component extends DCLogic {
     this.wireReveals();
     this.wireDepthSteps();
     this.wireNav();
+    this.wireMobileMenu();
     this.wireScroll();
     this.loadThree();
   }
@@ -538,6 +605,21 @@ class Component extends DCLogic {
     sweep();
   }
 
+  // Hamburger toggle for the nav-links panel below the 900px breakpoint.
+  wireMobileMenu() {
+    const btn = this.root.querySelector('[data-nav-toggle]');
+    const panel = this.root.querySelector('[data-nav-links]');
+    if (!btn || !panel) return;
+    const setOpen = (open) => {
+      panel.classList.toggle('nav-open', open);
+      btn.innerHTML = open ? '&#10005;' : '&#9776;';
+    };
+    btn.addEventListener('click', () => setOpen(!panel.classList.contains('nav-open')));
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    this.onResizeMenu = () => { if (window.innerWidth > 900) setOpen(false); };
+    window.addEventListener('resize', this.onResizeMenu, { passive: true });
+  }
+
   // "How it goes" steps tilt toward the viewer as they cross the vertical
   // center of the screen, and fall back/fade as they leave it — a continuous
   // scroll-linked 3D effect rather than the one-shot fade used by data-reveal.
@@ -573,6 +655,7 @@ class Component extends DCLogic {
     if (this.onScrollP) window.removeEventListener('resize', this.onScrollP);
     if (this.onScrollDepth) window.removeEventListener('resize', this.onScrollDepth);
     if (this.onResizeStage) window.removeEventListener('resize', this.onResizeStage);
+    if (this.onResizeMenu) window.removeEventListener('resize', this.onResizeMenu);
     if (this.stage) this.stage.renderer.dispose();
   }
 
