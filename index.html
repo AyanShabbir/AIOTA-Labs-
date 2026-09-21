@@ -58,7 +58,18 @@
   --about-h2: 88px;
   --about-cols: repeat(4,1fr);
   --build-cols: repeat(4,1fr);
-  --work-cols: repeat(3,1fr);
+  --work-h2: 64px;
+  --case-cols: 1fr 1fr;
+  --case-pad: 44px var(--section-pad-x);
+  --case-title: 46px;
+  --case-bl: 2px solid #0d0f12;
+  --case-mpad: 32px;
+  --case-media-h: 360px;
+  --more-cols: repeat(4,1fr);
+  --more-pad: 26px;
+  --band-cols: 1.1fr 1fr;
+  --band-h: 76px;
+  --band-pad-y: 72px;
   --how-step: 64px;
   --contact-cols: 1fr 380px;
   --contact-h2: 84px;
@@ -75,7 +86,17 @@
     --about-h2: 40px;
     --about-cols: repeat(2,1fr);
     --build-cols: repeat(2,1fr);
-    --work-cols: 1fr;
+    --work-h2: 36px;
+    --case-cols: 1fr;
+    --case-pad: 32px var(--section-pad-x);
+    --case-title: 32px;
+    --case-bl: 0 solid transparent;
+    --case-mpad: 0 var(--section-pad-x) 32px;
+    --case-media-h: 230px;
+    --more-cols: repeat(2,1fr);
+    --band-cols: 1fr;
+    --band-h: 44px;
+    --band-pad-y: 48px;
     --how-step: 32px;
     --contact-cols: 1fr;
     --contact-h2: 42px;
@@ -90,6 +111,9 @@
     --spine-h2: 30px;
     --about-h2: 32px;
     --how-step: 24px;
+    --case-title: 28px;
+    --more-cols: 1fr;
+    --band-h: 38px;
   }
 }
 
@@ -157,105 +181,160 @@
   </div>
 
   <section id="work" data-nav-bg="#f2efe6" data-nav-fg="#0d0f12" style="position:relative; z-index:1; background:#f2efe6; color:#0d0f12">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px var(--section-pad-x) 20px">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px var(--section-pad-x) 16px">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Selected work</div>
-      <div style="font-size:12px; color:#565e6b">Five recent builds</div>
+      <div style="font-size:12px; color:#565e6b">A selection, not the full list</div>
     </div>
-    <div style="display:grid; grid-template-columns:var(--work-cols); border-top:2px solid #0d0f12; border-left:2px solid #0d0f12">
-      <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
-          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">01</span>
-          <span style="font-size:12px; color:#565e6b; letter-spacing:0.01em">Logistics / 2026</span>
-        </div>
-        <div style="font-family:var(--font-heading); font-weight:800; font-size:28px; letter-spacing:-0.02em; text-transform:uppercase">Halden Freight</div>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #c9c6bd">
-          <div style="font-family:var(--font-heading); font-weight:800; font-size:36px; line-height:1; letter-spacing:-0.03em; white-space:nowrap">41%</div>
-          <div style="font-size:13px; line-height:1.4; color:#565e6b">Less time per dispatch &#8212; eleven spreadsheets retired.</div>
-        </div>
-      </a>
-      <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
-          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">02</span>
-          <span style="font-size:12px; color:#565e6b; letter-spacing:0.01em">Fintech / 2025</span>
-        </div>
-        <div style="font-family:var(--font-heading); font-weight:800; font-size:28px; letter-spacing:-0.02em; text-transform:uppercase">Solvent</div>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #c9c6bd">
-          <div style="font-family:var(--font-heading); font-weight:800; font-size:36px; line-height:1; letter-spacing:-0.03em; white-space:nowrap">4h</div>
-          <div style="font-size:13px; line-height:1.4; color:#565e6b">Contract review, down from three days of manual reading.</div>
-        </div>
-      </a>
-      <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
-          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">03</span>
-          <span style="font-size:12px; color:#565e6b; letter-spacing:0.01em">Field ops / 2025</span>
-        </div>
-        <div style="font-family:var(--font-heading); font-weight:800; font-size:28px; letter-spacing:-0.02em; text-transform:uppercase">Under NDA</div>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #c9c6bd">
-          <div style="font-family:var(--font-heading); font-weight:800; font-size:36px; line-height:1; letter-spacing:-0.03em; white-space:nowrap">900</div>
-          <div style="font-size:13px; line-height:1.4; color:#565e6b">Technicians now file inspections with zero paper.</div>
-        </div>
-      </a>
-      <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
-          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">04</span>
-          <span style="font-size:12px; color:#565e6b; letter-spacing:0.01em">Support AI / 2024</span>
-        </div>
-        <div style="font-family:var(--font-heading); font-weight:800; font-size:28px; letter-spacing:-0.02em; text-transform:uppercase">Ridgeline</div>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #c9c6bd">
-          <div style="font-family:var(--font-heading); font-weight:800; font-size:36px; line-height:1; letter-spacing:-0.03em; white-space:nowrap">6 min</div>
-          <div style="font-size:13px; line-height:1.4; color:#565e6b">Median first response &#8212; a human still approves every reply.</div>
-        </div>
-      </a>
-      <a href="#work" style="display:flex; flex-direction:column; gap:16px; padding:28px; border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; text-decoration:none; color:#0d0f12; background:#f2efe6; transition:background 200ms ease" style-hover="background:#e5e1d6">
-        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
-          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; color:#0d0f12; opacity:0.32">05</span>
-          <span style="font-size:12px; color:#565e6b; letter-spacing:0.01em">Data / 2023</span>
-        </div>
-        <div style="font-family:var(--font-heading); font-weight:800; font-size:28px; letter-spacing:-0.02em; text-transform:uppercase">Mora Labs</div>
-        <div style="display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:14px; border-top:1px solid #c9c6bd">
-          <div style="font-family:var(--font-heading); font-weight:800; font-size:36px; line-height:1; letter-spacing:-0.03em; white-space:nowrap">2 yrs</div>
-          <div style="font-size:13px; line-height:1.4; color:#565e6b">The platform has run without us for two years.</div>
-        </div>
-      </a>
+    <div style="padding:0 var(--section-pad-x) 40px">
+      <h2 style="font-size:var(--work-h2); line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; max-width:16ch">Some of our work.</h2>
     </div>
-  </section>
-
-  <section id="testimonials" data-nav-bg="#f2efe6" data-nav-fg="#0d0f12" style="position:relative; z-index:1; background:#f2efe6; color:#0d0f12; border-top:1px solid #c9c6bd">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:36px var(--section-pad-x) 20px">
-      <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">What clients say</div>
-      <div style="font-size:12px; color:#565e6b">Video, coming soon</div>
-    </div>
-    <div style="display:grid; grid-template-columns:var(--work-cols); border-top:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-      <div style="padding:32px; border-right:1px solid #c9c6bd">
-        <!-- Placeholder: swap the play-button block for a <video>/embed per testimonial when footage is ready -->
-        <div style="position:relative; aspect-ratio:16/9; background:#0d0f12; display:flex; align-items:center; justify-content:center">
-          <div style="width:52px; height:52px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center">
-            <div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div>
-          </div>
-          <div style="position:absolute; top:12px; left:14px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#f2efe6; opacity:0.55">Halden Freight</div>
+    <div style="border-top:2px solid #0d0f12">
+    <article style="display:grid; grid-template-columns:var(--case-cols); border-bottom:2px solid #0d0f12">
+      <div style="padding:var(--case-pad); display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; opacity:0.32">01</span>
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Peter Trucking</span>
+          <span style="background:#0d0f12; color:#d7f75b; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; white-space:nowrap">&#9654; Client story</span>
         </div>
-        <div style="font-size:16px; line-height:1.5; margin-top:20px">&#8220;Cut dispatch time nearly in half in the first month.&#8221;</div>
-        <div style="font-size:12px; color:#565e6b; margin-top:14px">Ops Director &#8212; Halden Freight</div>
+        <h3 style="font-size:var(--case-title); line-height:0.96; letter-spacing:-0.035em; margin:0; text-transform:uppercase">Hiring &amp; comms platform</h3>
+        <div style="font-size:16px; line-height:1.55; max-width:52ch; opacity:0.8">A job application system and a communication system for their team, plus a full website rebuild with SEO.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Job applications</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Communications</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Website rebuild</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">SEO</span></div>
       </div>
-      <div style="padding:32px; border-right:1px solid #c9c6bd">
-        <div style="position:relative; aspect-ratio:16/9; background:#0d0f12; display:flex; align-items:center; justify-content:center">
-          <div style="width:52px; height:52px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center">
-            <div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div>
-          </div>
-          <div style="position:absolute; top:12px; left:14px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#f2efe6; opacity:0.55">Solvent</div>
-        </div>
-        <div style="font-size:16px; line-height:1.5; margin-top:20px">&#8220;They found the retrieval bug our own team missed for two years.&#8221;</div>
-        <div style="font-size:12px; color:#565e6b; margin-top:14px">Head of Compliance &#8212; Solvent</div>
+      <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
+      <div data-video="/videos/peter-trucking.mp4" data-video-title="Peter Trucking client story" role="button" aria-label="Play Peter Trucking client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Peter Trucking</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
+        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
       </div>
-      <div style="padding:32px">
-        <div style="position:relative; aspect-ratio:16/9; background:#0d0f12; display:flex; align-items:center; justify-content:center">
-          <div style="width:52px; height:52px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center">
-            <div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div>
-          </div>
-          <div style="position:absolute; top:12px; left:14px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#f2efe6; opacity:0.55">Ridgeline</div>
+      </div>
+    </article>
+    <article style="display:grid; grid-template-columns:var(--case-cols); border-bottom:2px solid #0d0f12">
+      <div style="padding:var(--case-pad); display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; opacity:0.32">02</span>
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Jakels</span>
+          <span style="background:#0d0f12; color:#d7f75b; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; white-space:nowrap">&#9654; Client story</span>
         </div>
-        <div style="font-size:16px; line-height:1.5; margin-top:20px">&#8220;Median response time dropped and our reps still approve every reply.&#8221;</div>
-        <div style="font-size:12px; color:#565e6b; margin-top:14px">Support Lead &#8212; Ridgeline</div>
+        <h3 style="font-size:var(--case-title); line-height:0.96; letter-spacing:-0.035em; margin:0; text-transform:uppercase">Website rebuild + SEO</h3>
+        <div style="font-size:16px; line-height:1.55; max-width:52ch; opacity:0.8">A full website rebuild with SEO built in from the start.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Website rebuild</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">SEO</span></div>
+      </div>
+      <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
+      <div data-video="/videos/jakels.mp4" data-video-title="Jakels client story" role="button" aria-label="Play Jakels client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Jakels</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
+        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      </div>
+      </div>
+    </article>
+    <article style="display:grid; grid-template-columns:var(--case-cols); border-bottom:2px solid #0d0f12">
+      <div style="padding:var(--case-pad); display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; opacity:0.32">03</span>
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Maurina Schilling</span>
+          <span style="background:#0d0f12; color:#d7f75b; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; white-space:nowrap">&#9654; Client story</span>
+        </div>
+        <h3 style="font-size:var(--case-title); line-height:0.96; letter-spacing:-0.035em; margin:0; text-transform:uppercase">Funeral guest book</h3>
+        <div style="font-size:16px; line-height:1.55; max-width:52ch; opacity:0.8">A check-in system for funeral services. Guests sign in on a digital guest book, and there is a full admin side with a lot of features on top.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Guest sign-in</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Admin dashboard</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Check-in</span></div>
+      </div>
+      <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
+      <div data-video="/videos/maurina-schilling.mp4" data-video-title="Maurina Schilling client story" role="button" aria-label="Play Maurina Schilling client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Maurina Schilling</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
+        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      </div>
+      </div>
+    </article>
+    <article style="display:grid; grid-template-columns:var(--case-cols); border-bottom:2px solid #0d0f12">
+      <div style="padding:var(--case-pad); display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:12px; opacity:0.32">04</span>
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">ComputerTR</span>
+          <span style="background:#0d0f12; color:#d7f75b; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; white-space:nowrap">&#9654; Client story</span>
+        </div>
+        <h3 style="font-size:var(--case-title); line-height:0.96; letter-spacing:-0.035em; margin:0; text-transform:uppercase">Ticketing &amp; ops platform</h3>
+        <div style="font-size:16px; line-height:1.55; max-width:52ch; opacity:0.8">A ticketing system with scheduling, a customer portal, and time and tech management built in. Integrations replace outside tools and save time and money.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Ticketing</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Scheduling</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Customer portal</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Time &amp; tech management</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Integrations</span></div>
+      </div>
+      <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
+      <div data-video="/videos/computertr.mp4" data-video-title="ComputerTR client story" role="button" aria-label="Play ComputerTR client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">ComputerTR</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
+        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      </div>
+      </div>
+    </article>
+    </div>
+    <div style="padding:36px var(--section-pad-x) 16px">
+      <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">More work</div>
+    </div>
+    <div style="display:grid; grid-template-columns:var(--more-cols); border-top:2px solid #0d0f12; border-left:2px solid #0d0f12">
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Miltrim Farms</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Robot maintenance tracker</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">Maintenance software for Lely robots. It logs every change on each machine, keeps the full history and suggests what to change. AI issue detection with a built-in RAG system finds problems and suggests fixes.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Lely robots</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">AI</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">RAG</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Midwest Hospital</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">HIPAA-compliant chatbot</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">A chatbot for Midwest Hospital built to be HIPAA compliant, with guardrails on what it can say.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Chatbot</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">HIPAA</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Guardrails</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">CardioDesk</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Internal tools + website</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">Internal tools and a website build for CardioDesk, a media agency.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Internal tools</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Website</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Halden Freight</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Dispatch console</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">A dispatch console that cut the time per dispatch by 41% and replaced eleven spreadsheets.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Logistics</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Internal tools</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Solvent</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Contract review tool</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">Contract review that went from three days to four hours, using retrieval over 40 page documents.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Fintech</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">AI</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Under NDA</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Offline inspection app</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">An offline first inspection app for 900 technicians. No more paper.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Field ops</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Mobile</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Offline</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Ridgeline</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Support triage AI</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">AI that triages and drafts support replies. Median first response is 6 minutes, and a human approves each one.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Support</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">AI</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12; background:#f2efe6">
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#565e6b">Mora Labs</div>
+        <h3 style="font-size:24px; line-height:1; letter-spacing:-0.025em; margin:0; text-transform:uppercase">Data platform</h3>
+        <div style="font-size:14px; line-height:1.5; opacity:0.8">A data platform we built and handed over. It has run without us for two years.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:14px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Data</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Handover</span></div>
+      </div>
+    </div>
+    <div data-nav-bg="#0d0f12" data-nav-fg="#f2efe6" style="background:#0d0f12; color:#f2efe6; padding:var(--band-pad-y) var(--section-pad-x); display:grid; grid-template-columns:var(--band-cols); gap:36px 64px; align-items:end">
+      <div>
+        <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:20px">There&#8217;s more</div>
+        <h3 style="font-size:var(--band-h); line-height:0.92; letter-spacing:-0.04em; margin:0; text-transform:uppercase">This isn&#8217;t everything.</h3>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px">
+        <div style="font-size:16px; line-height:1.55; color:#b3b9c0; max-width:48ch">There&#8217;s plenty more that can&#8217;t all be listed here, and a lot of it is under NDA. But there&#8217;s very little chance we haven&#8217;t already worked on something in your industry.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Custom software</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">AI systems</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Web apps</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Mobile</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Internal tools</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Integrations</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid rgba(242,239,230,0.35); padding:5px 10px">Data</span></div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap">
+          <a href="https://cal.com/ayan-aiotalabs" target="_blank" rel="noopener" class="btn" style="background:#d7f75b; color:#0d0f12; padding:14px 24px; font-size:15px">Book a call</a>
+          <a href="mailto:hello@aiotalabs.com" style="font-size:15px; color:#f2efe6; text-decoration:none; border-bottom:2px solid #4a5058; padding-bottom:2px" style-hover="border-color:#d7f75b">Ask about your industry</a>
+        </div>
       </div>
     </div>
   </section>
@@ -409,6 +488,7 @@ class Component extends DCLogic {
     this.wireDepthSteps();
     this.wireNav();
     this.wireMobileMenu();
+    this.wireVideos();
     this.wireScroll();
     this.loadThree();
   }
@@ -620,6 +700,71 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResizeMenu, { passive: true });
   }
 
+  // Client-story tiles open a lightbox. The <video> is only created on click,
+  // so nothing downloads until someone actually presses play.
+  wireVideos() {
+    const tiles = Array.from(this.root.querySelectorAll('[data-video]'));
+    if (!tiles.length) return;
+    let overlay = null, lastTrigger = null;
+    const close = () => {
+      if (!overlay) return;
+      const v = overlay.querySelector('video');
+      if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+      overlay.remove();
+      overlay = null;
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    };
+    const open = (tile) => {
+      close();
+      lastTrigger = tile;
+      const o = document.createElement('div');
+      o.setAttribute('role', 'dialog');
+      o.setAttribute('aria-modal', 'true');
+      o.setAttribute('aria-label', tile.dataset.videoTitle || 'Client story');
+      o.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(13,15,18,0.97)';
+
+      const btn = document.createElement('button');
+      btn.setAttribute('aria-label', 'Close video');
+      btn.innerHTML = '&#10005;';
+      btn.style.cssText = 'position:absolute;top:16px;right:20px;background:none;border:none;color:#f2efe6;font-size:26px;line-height:1;cursor:pointer;padding:8px';
+      btn.addEventListener('click', close);
+
+      const v = document.createElement('video');
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.style.cssText = 'width:min(960px,100%);max-height:78vh;background:#000;display:block';
+      v.src = tile.dataset.video;
+
+      const msg = document.createElement('div');
+      msg.textContent = 'This video is coming soon.';
+      msg.style.cssText = 'display:none;color:#b3b9c0;font-size:15px';
+      v.addEventListener('error', () => { v.style.display = 'none'; msg.style.display = 'block'; });
+
+      const cap = document.createElement('div');
+      cap.textContent = tile.dataset.videoTitle || '';
+      cap.style.cssText = 'color:#b3b9c0;font-size:13px';
+
+      o.addEventListener('click', (e) => { if (e.target === o) close(); });
+      o.append(btn, v, msg, cap);
+      document.body.appendChild(o);
+      overlay = o;
+      document.body.style.overflow = 'hidden';
+      btn.focus();
+    };
+    tiles.forEach(t => {
+      t.tabIndex = 0;
+      t.addEventListener('click', () => open(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(t); }
+      });
+    });
+    this.onKeyVideo = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', this.onKeyVideo);
+    this.closeVideo = close;
+  }
+
   // "How it goes" steps tilt toward the viewer as they cross the vertical
   // center of the screen, and fall back/fade as they leave it — a continuous
   // scroll-linked 3D effect rather than the one-shot fade used by data-reveal.
@@ -656,6 +801,8 @@ class Component extends DCLogic {
     if (this.onScrollDepth) window.removeEventListener('resize', this.onScrollDepth);
     if (this.onResizeStage) window.removeEventListener('resize', this.onResizeStage);
     if (this.onResizeMenu) window.removeEventListener('resize', this.onResizeMenu);
+    if (this.onKeyVideo) document.removeEventListener('keydown', this.onKeyVideo);
+    if (this.closeVideo) this.closeVideo();
     if (this.stage) this.stage.renderer.dispose();
   }
 
