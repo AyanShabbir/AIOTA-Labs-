@@ -44,9 +44,12 @@
 <link rel="stylesheet" href="_ds/modernist-6c0979b0-95af-47f9-b03b-66601c2404ba/styles.css">
 <script src="_ds/modernist-6c0979b0-95af-47f9-b03b-66601c2404ba/_ds_bundle.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap&text=AOTA');
 @keyframes v6-rise { from { opacity:0; transform:translateY(0.5em) } to { opacity:1; transform:translateY(0) } }
 @keyframes v6-march { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow: 0 0 0 5px #f2efe6; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { [style*="v6-march"] { animation: none !important; } }
 
 :root {
   --page-minw: 1100px;
@@ -56,6 +59,7 @@
   --hero-h1: 112px;
   --spine-h2: 76px;
   --about-h2: 88px;
+  --about-close: 34px;
   --about-cols: repeat(4,1fr);
   --build-cols: repeat(4,1fr);
   --work-h2: 64px;
@@ -84,6 +88,7 @@
     --hero-h1: 54px;
     --spine-h2: 38px;
     --about-h2: 40px;
+    --about-close: 28px;
     --about-cols: repeat(2,1fr);
     --build-cols: repeat(2,1fr);
     --work-h2: 36px;
@@ -92,7 +97,7 @@
     --case-title: 32px;
     --case-bl: 0 solid transparent;
     --case-mpad: 0 var(--section-pad-x) 32px;
-    --case-media-h: 230px;
+    --case-media-h: 340px;
     --more-cols: repeat(2,1fr);
     --band-cols: 1fr;
     --band-h: 44px;
@@ -110,6 +115,7 @@
     --hero-h1: 40px;
     --spine-h2: 30px;
     --about-h2: 32px;
+    --about-close: 24px;
     --how-step: 24px;
     --case-title: 28px;
     --more-cols: 1fr;
@@ -142,7 +148,7 @@
   <canvas data-stage="1" style="position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; pointer-events:none"></canvas>
 
   <nav data-nav="1" style="position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:var(--nav-gap); padding:var(--nav-pad); background:rgba(13,15,18,0.9); border-bottom:2px solid #262a30; transition:background 320ms ease, color 320ms ease, border-color 320ms ease">
-    <a href="#top" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" stroke="#d7f75b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</a>
+    <a href="#top" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" style="stroke:var(--glyph,#d7f75b)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</a>
     <div data-nav-links style="display:flex; align-items:center; gap:var(--nav-gap)">
       <a href="#work" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Work</a>
       <a href="#about" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">About</a>
@@ -201,11 +207,14 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Ticketing</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Scheduling</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Customer portal</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Time &amp; tech management</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Integrations</span></div>
       </div>
       <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
-      <div data-video="/videos/computertr.mp4" data-video-title="ComputerTR client story" role="button" aria-label="Play ComputerTR client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
-        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">ComputerTR</div>
-        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
-        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
-        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      <div data-video="/videos/computertr.mp4" data-video-title="ComputerTR client story" role="button" aria-label="Play ComputerTR client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
+        <div style="position:absolute; inset:-24px; background:url(/videos/computertr-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
+        <div style="position:relative; height:calc(var(--case-media-h) - 60px); aspect-ratio:9/16; background:url(/videos/computertr-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
+          <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
+        </div>
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">ComputerTR</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 0:59</div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
       </div>
       </div>
     </article>
@@ -221,11 +230,14 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Job applications</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Communications</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Website rebuild</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">SEO</span></div>
       </div>
       <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
-      <div data-video="/videos/peter-trucking.mp4" data-video-title="Peter Trucking client story" role="button" aria-label="Play Peter Trucking client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
-        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Peter Trucking</div>
-        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
-        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
-        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      <div data-video="/videos/peter-trucking.mp4" data-video-title="Peter Trucking client story" role="button" aria-label="Play Peter Trucking client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
+        <div style="position:absolute; inset:-24px; background:url(/videos/peter-trucking-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
+        <div style="position:relative; height:calc(var(--case-media-h) - 60px); aspect-ratio:9/16; background:url(/videos/peter-trucking-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
+          <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
+        </div>
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Peter Trucking</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:30</div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
       </div>
       </div>
     </article>
@@ -241,11 +253,14 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Guest sign-in</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Admin dashboard</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Check-in</span></div>
       </div>
       <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
-      <div data-video="/videos/maurina-schilling.mp4" data-video-title="Maurina Schilling client story" role="button" aria-label="Play Maurina Schilling client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
-        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Maurina Schilling</div>
-        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
-        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
-        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      <div data-video="/videos/maurina-schilling.mp4" data-video-title="Maurina Schilling client story" role="button" aria-label="Play Maurina Schilling client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
+        <div style="position:absolute; inset:-24px; background:url(/videos/maurina-schilling-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
+        <div style="position:relative; height:calc(var(--case-media-h) - 60px); aspect-ratio:9/16; background:url(/videos/maurina-schilling-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
+          <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
+        </div>
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Maurina Schilling</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:34</div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
       </div>
       </div>
     </article>
@@ -261,11 +276,14 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto"><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">Website rebuild</span><span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:1px solid #0d0f12; padding:5px 10px">SEO</span></div>
       </div>
       <div style="border-left:var(--case-bl); padding:var(--case-mpad); display:flex; flex-direction:column">
-      <div data-video="/videos/jakels.mp4" data-video-title="Jakels client story" role="button" aria-label="Play Jakels client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 200ms ease" style-hover="background:#171a1f">
-        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Jakels</div>
-        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1 min</div>
-        <div style="width:76px; height:76px; border:2px solid #d7f75b; border-radius:50%; display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent #d7f75b; margin-left:5px"></div></div>
-        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.8">Hear it from the client</div>
+      <div data-video="/videos/jakels.mp4" data-video-title="Jakels client story" role="button" aria-label="Play Jakels client story" style="position:relative; flex:1; min-height:var(--case-media-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
+        <div style="position:absolute; inset:-24px; background:url(/videos/jakels-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
+        <div style="position:relative; height:calc(var(--case-media-h) - 60px); aspect-ratio:9/16; background:url(/videos/jakels-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
+          <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
+        </div>
+        <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Jakels</div>
+        <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:21</div>
+        <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
       </div>
       </div>
     </article>
@@ -339,41 +357,41 @@
     </div>
   </section>
 
-  <section data-scene="spine" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:64vh; display:flex; align-items:center; padding:56px var(--section-pad-x); background:transparent">
+  <section data-scene="spine" data-nav-bg="rgba(13,15,18,0.96)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:64vh; display:flex; align-items:center; padding:56px var(--section-pad-x); background:transparent">
     <div style="max-width:19ch">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:20px">One team</div>
       <h2 style="font-size:var(--spine-h2); line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Design and engineering, same room.</h2>
     </div>
   </section>
 
-  <section id="about" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:94vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
+  <section id="about" data-nav-bg="rgba(13,15,18,0.96)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:94vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
     <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:24px; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Who we are</div>
     <h2 style="font-size:var(--about-h2); line-height:0.92; letter-spacing:-0.04em; margin:0 0 40px; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); max-width:13ch">Not an agency.</h2>
     <div style="display:grid; grid-template-columns:var(--about-cols); border-top:1px solid rgba(242,239,230,0.28); max-width:1240px">
       <div data-reveal="1" style="padding:32px 26px; border-right:1px solid rgba(242,239,230,0.28)">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:16px">01</div>
         <h3 style="margin:0 0 10px; font-size:21px; text-transform:uppercase; letter-spacing:-0.01em; text-shadow:0 2px 16px rgba(13,15,18,0.8)">Outcomes, not hours</h3>
-        <div style="font-size:15px; line-height:1.5; color:#b3b9c0">Agencies sell time. We sell outcomes.</div>
+        <div style="font-size:15px; line-height:1.5; color:#e6e9ed; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.7)">Agencies sell time. We sell outcomes.</div>
       </div>
       <div data-reveal="1" style="padding:32px 26px; border-right:1px solid rgba(242,239,230,0.28)">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:16px">02</div>
         <h3 style="margin:0 0 10px; font-size:21px; text-transform:uppercase; letter-spacing:-0.01em; text-shadow:0 2px 16px rgba(13,15,18,0.8)">No middlemen</h3>
-        <div style="font-size:15px; line-height:1.5; color:#b3b9c0">No account managers. You talk straight to whoever&#8217;s writing the code.</div>
+        <div style="font-size:15px; line-height:1.5; color:#e6e9ed; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.7)">No account managers. You talk straight to whoever&#8217;s writing the code.</div>
       </div>
       <div data-reveal="1" style="padding:32px 26px; border-right:1px solid rgba(242,239,230,0.28)">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:16px">03</div>
         <h3 style="margin:0 0 10px; font-size:21px; text-transform:uppercase; letter-spacing:-0.01em; text-shadow:0 2px 16px rgba(13,15,18,0.8)">Built to matter</h3>
-        <div style="font-size:15px; line-height:1.5; color:#b3b9c0">Systems that run payroll. Apps that work offline. AI that has to be right &#8212; not just impressive.</div>
+        <div style="font-size:15px; line-height:1.5; color:#e6e9ed; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.7)">Systems that run payroll. Apps that work offline. AI that has to be right &#8212; not just impressive.</div>
       </div>
       <div data-reveal="1" style="padding:32px 26px">
         <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; color:#d7f75b; margin-bottom:16px">04</div>
         <h3 style="margin:0 0 10px; font-size:21px; text-transform:uppercase; letter-spacing:-0.01em; text-shadow:0 2px 16px rgba(13,15,18,0.8)">Small on purpose</h3>
-        <div style="font-size:15px; line-height:1.5; color:#b3b9c0">Big enough to move fast. Small enough that nothing gets lost in Slack.</div>
+        <div style="font-size:15px; line-height:1.5; color:#e6e9ed; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.7)">Big enough to move fast. Small enough that nothing gets lost in Slack.</div>
       </div>
     </div>
     <div style="margin-top:48px; padding-top:32px; border-top:1px solid rgba(242,239,230,0.28); max-width:1240px; display:flex; flex-direction:column; gap:6px">
-      <div data-reveal="1" style="font-family:var(--font-heading); font-weight:800; font-size:34px; letter-spacing:-0.03em; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">You hire builders. You get builders.</div>
-      <div data-reveal="1" style="font-family:var(--font-heading); font-weight:800; font-size:34px; letter-spacing:-0.03em; text-transform:uppercase; color:#d7f75b; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Years in production. Not years in business.</div>
+      <div data-reveal="1" style="font-family:var(--font-heading); font-weight:800; font-size:var(--about-close); line-height:1.05; letter-spacing:-0.03em; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">You hire builders. You get builders.</div>
+      <div data-reveal="1" style="font-family:var(--font-heading); font-weight:800; font-size:var(--about-close); line-height:1.05; letter-spacing:-0.03em; text-transform:uppercase; color:#d7f75b; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Years in production. Not years in business.</div>
     </div>
   </section>
 
@@ -402,24 +420,24 @@
     </div>
   </section>
 
-  <section id="how" data-scene="shell" data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
+  <section id="how" data-scene="shell" data-nav-bg="rgba(13,15,18,0.96)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:64px var(--section-pad-x); background:transparent">
     <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:32px">How it goes</div>
     <div style="display:flex; flex-direction:column; gap:20px; font-family:var(--font-heading); font-weight:800; font-size:var(--how-step); line-height:1; letter-spacing:-0.04em; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8); perspective:900px">
       <div data-depth-step="1" style="transform-origin:50% 100%">
         <div style="display:flex; align-items:baseline; gap:20px"><span style="font-size:16px; color:#d7f75b; width:2ch">01</span><span>One call</span></div>
-        <div style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:none; color:#b3b9c0; margin-left:calc(2ch + 20px)">An hour, no slides.</div>
+        <div style="font-family:var(--font-body); font-weight:400; font-size:15px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.8); color:#e6e9ed; margin-left:calc(2ch + 20px)">An hour, no slides.</div>
       </div>
       <div data-depth-step="1" style="transform-origin:50% 100%">
         <div style="display:flex; align-items:baseline; gap:20px"><span style="font-size:16px; color:#d7f75b; width:2ch">02</span><span>Two weeks</span></div>
-        <div style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:none; color:#b3b9c0; margin-left:calc(2ch + 20px)">Spec and prototype, yours to keep.</div>
+        <div style="font-family:var(--font-body); font-weight:400; font-size:15px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.8); color:#e6e9ed; margin-left:calc(2ch + 20px)">Spec and prototype, yours to keep.</div>
       </div>
       <div data-depth-step="1" style="transform-origin:50% 100%">
         <div style="display:flex; align-items:baseline; gap:20px"><span style="font-size:16px; color:#d7f75b; width:2ch">03</span><span>Build</span></div>
-        <div style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:none; color:#b3b9c0; margin-left:calc(2ch + 20px)">Weekly demo on your staging.</div>
+        <div style="font-family:var(--font-body); font-weight:400; font-size:15px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.8); color:#e6e9ed; margin-left:calc(2ch + 20px)">Weekly demo on your staging.</div>
       </div>
       <div data-depth-step="1" style="transform-origin:50% 100%">
         <div style="display:flex; align-items:baseline; gap:20px"><span style="font-size:16px; color:#d7f75b; width:2ch">04</span><span>Handover</span></div>
-        <div style="font-family:var(--font-body); font-weight:400; font-size:14px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:none; color:#b3b9c0; margin-left:calc(2ch + 20px)">Documented. You stop needing us.</div>
+        <div style="font-family:var(--font-body); font-weight:400; font-size:15px; line-height:1.5; letter-spacing:normal; text-transform:none; text-shadow:0 1px 14px rgba(13,15,18,0.95), 0 0 3px rgba(13,15,18,0.8); color:#e6e9ed; margin-left:calc(2ch + 20px)">Documented. You stop needing us.</div>
       </div>
     </div>
   </section>
@@ -540,6 +558,7 @@ class Component extends DCLogic {
       nav.style.background = hit.dataset.navBg;
       nav.style.color = hit.dataset.navFg;
       nav.style.borderBottomColor = hit.dataset.navFg === '#0d0f12' ? '#0d0f12' : '#262a30';
+      nav.style.setProperty('--glyph', hit.dataset.navFg === '#0d0f12' ? '#0d0f12' : '#d7f75b');
     };
     apply();
     this.onScrollNav = () => requestAnimationFrame(apply);
@@ -553,7 +572,7 @@ class Component extends DCLogic {
     const canvas = this.root.querySelector('[data-stage]');
     if (!canvas) return;
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(window.innerWidth <= 900 ? 1.5 : 2, window.devicePixelRatio || 1));
     const scene = new T.Scene();
     const cam = new T.PerspectiveCamera(40, 1, 0.1, 400);
 
@@ -734,7 +753,7 @@ class Component extends DCLogic {
       v.controls = true;
       v.autoplay = true;
       v.playsInline = true;
-      v.style.cssText = 'width:min(960px,100%);max-height:78vh;background:#000;display:block';
+      v.style.cssText = 'max-width:min(960px,100%);max-height:80vh;background:#000;display:block';
       v.src = tile.dataset.video;
 
       const msg = document.createElement('div');
@@ -782,7 +801,7 @@ class Component extends DCLogic {
         const dist = Math.max(-1, Math.min(1, (center - vh / 2) / (vh / 2)));
         const rotate = dist * 22;
         const z = -Math.abs(dist) * 160;
-        const opacity = Math.max(0.28, 1 - Math.abs(dist) * 0.72);
+        const opacity = Math.max(0.45, 1 - Math.abs(dist) * 0.55);
         el.style.transform = `perspective(900px) rotateX(${rotate}deg) translateZ(${z}px)`;
         el.style.opacity = String(opacity);
       });

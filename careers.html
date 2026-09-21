@@ -33,8 +33,10 @@
 <link rel="stylesheet" href="_ds/modernist-6c0979b0-95af-47f9-b03b-66601c2404ba/styles.css">
 <script src="_ds/modernist-6c0979b0-95af-47f9-b03b-66601c2404ba/_ds_bundle.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap&text=AOTA');
 @keyframes v6-rise { from { opacity:0; transform:translateY(0.5em) } to { opacity:1; transform:translateY(0) } }
+html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow: 0 0 0 5px #f2efe6; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 :root {
   --page-minw: 1100px;
@@ -92,7 +94,7 @@
   <canvas data-stage="1" style="position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; pointer-events:none"></canvas>
 
   <nav data-nav="1" style="position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:var(--nav-gap); padding:var(--nav-pad); background:rgba(13,15,18,0.9); border-bottom:2px solid #262a30; transition:background 320ms ease, color 320ms ease, border-color 320ms ease">
-    <a href="index.html" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" stroke="#d7f75b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</a>
+    <a href="index.html" style="font-family:'Fraunces', serif; font-optical-sizing:auto; font-variation-settings:'SOFT' 40, 'WONK' 1; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:inherit; text-decoration:none; margin-right:auto">A<svg width="0.536em" height="0.69em" viewBox="12 10 70 90" style="vertical-align:0; margin:0 0.03em"><path d="M 22 26 L 50 18 L 47 74 C 47 87, 55 93, 66 91 C 70 90, 72 88, 73 85" fill="none" style="stroke:var(--glyph,#d7f75b)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>OTA</a>
     <div data-nav-links style="display:flex; align-items:center; gap:var(--nav-gap)">
       <a href="index.html#work" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">Work</a>
       <a href="index.html#about" style="font-size:13px; color:inherit; opacity:0.85; text-decoration:none" style-hover="opacity:1">About</a>
@@ -119,7 +121,7 @@
     </div>
   </section>
 
-  <section data-nav-bg="rgba(13,15,18,0.55)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:60vh; display:flex; align-items:center; padding:56px var(--section-pad-x); background:transparent">
+  <section data-nav-bg="rgba(13,15,18,0.96)" data-nav-fg="#f2efe6" style="position:relative; z-index:1; min-height:60vh; display:flex; align-items:center; padding:56px var(--section-pad-x); background:transparent">
     <div style="max-width:24ch">
       <div style="font-family:var(--font-heading); font-weight:800; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#d7f75b; margin-bottom:20px; text-shadow:0 2px 24px rgba(13,15,18,0.8)">The bar</div>
       <h2 style="font-size:var(--careers-bar-h2); line-height:0.96; letter-spacing:-0.04em; margin:0 0 32px; text-transform:uppercase; text-shadow:0 2px 24px rgba(13,15,18,0.8)">Show us what&#8217;s live.</h2>
@@ -236,6 +238,7 @@ class Component extends DCLogic {
       nav.style.background = hit.dataset.navBg;
       nav.style.color = hit.dataset.navFg;
       nav.style.borderBottomColor = hit.dataset.navFg === '#0d0f12' ? '#0d0f12' : '#262a30';
+      nav.style.setProperty('--glyph', hit.dataset.navFg === '#0d0f12' ? '#0d0f12' : '#d7f75b');
     };
     apply();
     this.onScrollNav = () => requestAnimationFrame(apply);
@@ -249,7 +252,7 @@ class Component extends DCLogic {
     const canvas = this.root.querySelector('[data-stage]');
     if (!canvas) return;
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(window.innerWidth <= 900 ? 1.5 : 2, window.devicePixelRatio || 1));
     const scene = new T.Scene();
     const cam = new T.PerspectiveCamera(40, 1, 0.1, 400);
 
