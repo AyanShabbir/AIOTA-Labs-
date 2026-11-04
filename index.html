@@ -71,7 +71,7 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
   --about-cols: repeat(4,1fr);
   --build-cols: repeat(4,1fr);
   --work-h2: 64px;
-  --story-h: 360px;
+  --story-w: 220px;
   --more-cols: repeat(4,1fr);
   --more-pad: 26px;
   --band-cols: 1.1fr 1fr;
@@ -101,7 +101,7 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
     --about-cols: repeat(2,1fr);
     --build-cols: repeat(2,1fr);
     --work-h2: 36px;
-    --story-h: 340px;
+    --story-w: 150px;
     --more-cols: repeat(2,1fr);
     --band-cols: 1fr;
     --band-h: 44px;
@@ -120,6 +120,7 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
     --spine-h2: 30px;
     --about-h2: 32px;
     --about-close: 24px;
+    --story-w: 128px;
     --about-card-pad: 22px 0;
     --about-br: 0 solid transparent;
     --build-card-pad: 28px 20px;
@@ -130,6 +131,8 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
   }
 }
 
+[data-hscroll] { scrollbar-width: none; }
+[data-hscroll]::-webkit-scrollbar { display: none; }
 [data-nav-toggle] { display:none; }
 @media (max-width: 900px) {
   [data-nav-toggle] {
@@ -313,73 +316,52 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
     <div style="padding:0 var(--section-pad-x) 40px">
       <h2 style="font-size:var(--work-h2); line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; max-width:16ch">Don&#8217;t take our word for it.</h2>
     </div>
-    <div style="display:grid; grid-template-columns:var(--more-cols); border-top:2px solid #0d0f12; border-left:2px solid #0d0f12">
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/computertr.mp4" data-video-title="ComputerTR" role="button" aria-label="Play ComputerTR client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/computertr-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/computertr-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">ComputerTR</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 0:59</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+    <div style="position:relative">
+      <div data-hscroll style="overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; display:flex; gap:24px; padding:0 var(--section-pad-x) 44px">
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/computertr.mp4" data-video-title="ComputerTR" role="button" aria-label="Play ComputerTR client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/computertr-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">ComputerTR</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 0:59</div>
       </div>
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/peter-trucking.mp4" data-video-title="Peter Trucking" role="button" aria-label="Play Peter Trucking client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/peter-trucking-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/peter-trucking-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Peter Trucking</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:30</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/peter-trucking.mp4" data-video-title="Peter Trucking" role="button" aria-label="Play Peter Trucking client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/peter-trucking-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">Peter Trucking</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 1:30</div>
       </div>
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/maurina-schilling.mp4" data-video-title="Maurina Schilling" role="button" aria-label="Play Maurina Schilling client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/maurina-schilling-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/maurina-schilling-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Maurina Schilling</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:34</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/maurina-schilling.mp4" data-video-title="Maurina Schilling" role="button" aria-label="Play Maurina Schilling client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/maurina-schilling-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">Maurina Schilling</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 1:34</div>
       </div>
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/jakels.mp4" data-video-title="Jakels" role="button" aria-label="Play Jakels client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/jakels-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/jakels-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Jakels</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:21</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/jakels.mp4" data-video-title="Jakels" role="button" aria-label="Play Jakels client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/jakels-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">Jakels</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 1:21</div>
       </div>
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/midwest-hospital.mp4" data-video-title="Midwest Hospital" role="button" aria-label="Play Midwest Hospital client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/midwest-hospital-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/midwest-hospital-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">Midwest Hospital</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 1:12</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/midwest-hospital.mp4" data-video-title="Midwest Hospital" role="button" aria-label="Play Midwest Hospital client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/midwest-hospital-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">Midwest Hospital</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 1:12</div>
       </div>
-      <div style="padding:var(--more-pad); border-right:2px solid #0d0f12; border-bottom:2px solid #0d0f12">
-        <div data-video="/videos/cardiodesk.mp4" data-video-title="CardioDesk" role="button" aria-label="Play CardioDesk client story" style="position:relative; min-height:var(--story-h); background:#0d0f12; color:#f2efe6; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; transition:filter 200ms ease" style-hover="filter:brightness(1.12)">
-          <div style="position:absolute; inset:-24px; background:url(/videos/cardiodesk-poster.jpg) center/cover; filter:blur(26px) brightness(0.42)"></div>
-          <div style="position:relative; height:calc(var(--story-h) - 60px); aspect-ratio:9/16; background:url(/videos/cardiodesk-poster.jpg) center/cover; display:flex; align-items:center; justify-content:center">
-            <div style="width:64px; height:64px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #d7f75b; margin-left:4px"></div></div>
-          </div>
-          <div style="position:absolute; top:18px; left:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75">CardioDesk</div>
-          <div style="position:absolute; top:18px; right:20px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#d7f75b">Client story &middot; 0:50</div>
-          <div style="position:absolute; bottom:18px; left:20px; font-size:13px; opacity:0.9">Hear it from the client</div>
+      <div style="flex:0 0 auto; width:var(--story-w); scroll-snap-align:start">
+        <div data-video="/videos/cardiodesk.mp4" data-video-title="CardioDesk" role="button" aria-label="Play CardioDesk client story" style="position:relative; width:100%; aspect-ratio:9/16; background:#0d0f12 url(/videos/cardiodesk-poster.jpg) center/cover; border:2px solid #0d0f12; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:filter 200ms ease" style-hover="filter:brightness(1.1)">
+          <div style="width:56px; height:56px; border:2px solid #d7f75b; border-radius:50%; background:rgba(13,15,18,0.55); display:flex; align-items:center; justify-content:center"><div style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #d7f75b; margin-left:3px"></div></div>
         </div>
+        <div style="margin-top:12px; font-family:var(--font-heading); font-weight:800; font-size:15px; letter-spacing:-0.01em; text-transform:uppercase">CardioDesk</div>
+        <div style="font-size:12px; color:#565e6b; margin-top:2px">Client story &middot; 0:50</div>
       </div>
+      </div>
+      <div style="position:absolute; top:0; right:0; bottom:44px; width:72px; background:linear-gradient(to right, rgba(242,239,230,0), #f2efe6); pointer-events:none"></div>
     </div>
   </section>
 
@@ -534,6 +516,7 @@ class Component extends DCLogic {
     this.wireNav();
     this.wireMobileMenu();
     this.wireVideos();
+    this.wireStoriesScroll();
     this.wireScroll();
     this.loadThree();
   }
@@ -811,6 +794,25 @@ class Component extends DCLogic {
     this.closeVideo = close;
   }
 
+  // Lets an ordinary vertical scroll/wheel gesture drive the horizontal
+  // stories strip while it's hovered, handing control back to the page
+  // once the strip is scrolled all the way to either end.
+  wireStoriesScroll() {
+    const el = this.root.querySelector('[data-hscroll]');
+    if (!el) return;
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const atStart = el.scrollLeft <= 0;
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1;
+      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    this.storiesEl = el;
+    this.onWheelStories = onWheel;
+  }
+
   // "How it goes" steps tilt toward the viewer as they cross the vertical
   // center of the screen, and fall back/fade as they leave it. It is a continuous
   // scroll-linked 3D effect rather than the one-shot fade used by data-reveal.
@@ -848,6 +850,7 @@ class Component extends DCLogic {
     if (this.onResizeStage) window.removeEventListener('resize', this.onResizeStage);
     if (this.onResizeMenu) window.removeEventListener('resize', this.onResizeMenu);
     if (this.onKeyVideo) document.removeEventListener('keydown', this.onKeyVideo);
+    if (this.onWheelStories && this.storiesEl) this.storiesEl.removeEventListener('wheel', this.onWheelStories);
     if (this.closeVideo) this.closeVideo();
     if (this.stage) this.stage.renderer.dispose();
   }
