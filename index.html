@@ -120,6 +120,12 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
 
 [data-hscroll] { scrollbar-width: none; }
 [data-hscroll]::-webkit-scrollbar { display: none; }
+.st-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:28px 40px; padding:72px var(--section-pad-x) 40px; }
+.st-nav { display:flex; gap:10px; }
+.st-nav button { width:52px; height:52px; padding:0; display:grid; place-items:center; background:#0d0f12; color:#d7f75b; border:2px solid #0d0f12; border-radius:50%; cursor:pointer; transition:background .2s, color .2s, opacity .2s; }
+.st-nav button:hover { background:#d7f75b; color:#0d0f12; }
+.st-nav button:focus-visible { outline:2px solid #2233e8; outline-offset:3px; }
+.st-nav button[aria-disabled="true"] { background:transparent; color:#0d0f12; opacity:.3; cursor:default; }
 [data-nav-toggle] { display:none; }
 @media (max-width: 900px) {
   [data-nav-toggle] {
@@ -420,9 +426,15 @@ html :focus-visible { outline: 2px solid #0d0f12; outline-offset: 0; box-shadow:
   </section>
 
   <section id="stories" data-nav-bg="#f2efe6" data-nav-fg="#0d0f12" style="position:relative; z-index:1; background:#f2efe6; color:#0d0f12; border-top:1px solid #c9c6bd">
-    <div style="padding:72px var(--section-pad-x) 40px">
+    <div class="st-head">
+      <div>
       <h2 style="font-size:var(--work-h2); line-height:0.94; letter-spacing:-0.04em; margin:0; text-transform:uppercase; max-width:16ch">Don&#8217;t take our word for it.</h2>
       <div style="font-size:18px; line-height:1.5; max-width:58ch; margin-top:20px; text-wrap:balance"><strong>Aiota Labs (ex ShipCrew).</strong> ShipCrew has merged into Aiota, and we&#8217;re a bigger team now. These stories come from clients on both sides of the merger.</div>
+      </div>
+      <div class="st-nav">
+        <button type="button" data-stories-prev aria-label="Previous stories"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M16 10H4M9 5L4 10L9 15"/></svg></button>
+        <button type="button" data-stories-next aria-label="More stories"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg></button>
+      </div>
     </div>
     <div style="position:relative">
       <div data-hscroll style="overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scroll-padding:0 var(--section-pad-x); display:flex; gap:24px; padding:0 var(--section-pad-x) 44px">
@@ -924,23 +936,29 @@ class Component extends DCLogic {
     set(false);
   }
 
-  // Lets an ordinary vertical scroll/wheel gesture drive the horizontal
-  // stories strip while it's hovered, handing control back to the page
-  // once the strip is scrolled all the way to either end.
+  // Arrows move the stories strip sideways. The mouse wheel is left alone so
+  // the page always keeps scrolling when the cursor is over the videos.
   wireStoriesScroll() {
     const el = this.root.querySelector('[data-hscroll]');
-    if (!el) return;
-    const onWheel = (e) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const atStart = el.scrollLeft <= 0;
-      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1;
-      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
-      e.preventDefault();
-      el.scrollLeft += e.deltaY;
+    const prev = this.root.querySelector('[data-stories-prev]');
+    const next = this.root.querySelector('[data-stories-next]');
+    if (!el || !prev || !next) return;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = (dir) => {
+      const step = el.children[1].offsetLeft - el.children[0].offsetLeft;
+      const n = Math.max(1, Math.floor(el.clientWidth / step) - 1);
+      el.scrollBy({ left: dir * n * step, behavior: still ? 'auto' : 'smooth' });
     };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    this.storiesEl = el;
-    this.onWheelStories = onWheel;
+    const update = () => {
+      prev.setAttribute('aria-disabled', String(el.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(el.scrollLeft >= el.scrollWidth - el.clientWidth - 2));
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    el.addEventListener('scroll', update, { passive: true });
+    this.onResizeStories = update;
+    window.addEventListener('resize', update, { passive: true });
+    update();
   }
 
   // "How it goes" steps tilt toward the viewer as they cross the vertical
@@ -979,7 +997,7 @@ class Component extends DCLogic {
     if (this.onResizeStage) window.removeEventListener('resize', this.onResizeStage);
     if (this.onResizeMenu) window.removeEventListener('resize', this.onResizeMenu);
     if (this.onKeyVideo) document.removeEventListener('keydown', this.onKeyVideo);
-    if (this.onWheelStories && this.storiesEl) this.storiesEl.removeEventListener('wheel', this.onWheelStories);
+    if (this.onResizeStories) window.removeEventListener('resize', this.onResizeStories);
     if (this.closeVideo) this.closeVideo();
     if (this.stage) this.stage.renderer.dispose();
   }
